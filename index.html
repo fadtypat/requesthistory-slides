@@ -1,0 +1,97 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือการใช้งานระบบขอประวัติการรักษา (สไลด์พร้อมเสียงบรรยาย)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#1b0613;overflow:hidden;font-family:'Noto Sans Thai',Tahoma,sans-serif}
+#wrap{position:fixed;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center}
+#stage section{display:none;position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+#stage section.on{display:block}
+#sub{position:absolute;left:160px;right:160px;bottom:36px;text-align:center;z-index:5;pointer-events:none}
+#sub span{display:inline-block;background:rgba(20,6,15,.82);color:#fff;font-size:40px;line-height:1.4;padding:8px 26px;border-radius:12px}
+#sub span:empty{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:64px;background:#2a0a1e;color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:16px}
+#bar button{background:#B5136B;color:#fff;border:0;border-radius:8px;padding:8px 16px;font:inherit;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #F6B26B}
+#bar label{display:flex;align-items:center;gap:6px;margin-left:auto}
+#prog{flex:1;height:8px;background:#5b2646;border-radius:4px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:#F6B26B}
+#start{position:fixed;inset:0 0 64px 0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(27,6,19,.88);color:#fff;font-size:22px;text-align:center}
+#start button{font:inherit;font-size:28px;background:#B5136B;color:#fff;border:0;border-radius:14px;padding:16px 40px;cursor:pointer}
+</style><style>section{padding:128px;background:#FBF7F9;color:#3B0A2A;font-family:'Noto Sans Thai',Tahoma,sans-serif;font-size:30px;line-height:1.45}
+section.dark{background:#3B0A2A;color:#FBF7F9}
+section.mag{background:#B5136B;color:#FFFFFF}
+h1{font-size:104px;line-height:1.2;margin:0 0 24px;font-weight:700}
+h2{font-size:60px;line-height:1.2;margin:0 0 32px;font-weight:700}
+h3{font-size:36px;line-height:1.3;margin:0 0 12px;font-weight:700}
+.eyebrow{font-size:26px;font-weight:700;color:#B5136B;margin:0 0 8px}
+.dark .eyebrow{color:#F6B26B}
+.mag .eyebrow{color:#FFE2A8}
+.lead{font-size:40px;margin:0 0 16px}
+.small{font-size:30px;margin:0;color:#E8CFDD}
+.mid{padding-top:200px}
+.cols{display:flex;gap:64px;align-items:flex-start}
+.shot{border:2px solid #E3CCD8;border-radius:16px;background:#FFFFFF;object-fit:contain}
+.item{display:flex;gap:20px;align-items:flex-start;margin:0 0 24px}
+.item .n,.row .n{width:52px;height:52px;border-radius:26px;background:#B5136B;color:#FFFFFF;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.item .t{font-size:30px;margin:0;line-height:1.4}
+.note{background:#FFF1DC;border-left:8px solid #F28C28;padding:18px 26px;font-size:28px;margin:8px 0 0;color:#4A2A00}
+.cards{display:flex;gap:32px}
+.card{flex:1;background:#FFFFFF;border:2px solid #E8D5DF;border-radius:20px;padding:36px}
+.card .d{font-size:30px;margin:0 0 12px;color:#5A3A4D}
+.card .d.strong{color:#3B0A2A;font-weight:700}
+.rows .row{display:flex;gap:28px;align-items:center;padding:16px 0;border-bottom:2px solid #EBDCE4}
+.row .rt{font-size:36px;font-weight:700;margin:0;width:420px}
+.row .rd{font-size:30px;margin:0;color:#5A3A4D}
+.rows{margin-bottom:24px}
+table{width:100%;border-collapse:collapse;font-size:30px}
+th{background:#B5136B;color:#FFFFFF;text-align:left;padding:14px 22px}
+td{padding:14px 22px;border-bottom:2px solid #EBDCE4}
+table.sm{font-size:28px}
+.st{margin:0 0 18px}
+.st .d{font-size:28px;margin:6px 0 0;color:#5A3A4D}
+.badge{display:inline-block;padding:4px 20px;border-radius:999px;font-size:28px;font-weight:700}
+.b-wait{background:#FFF1C9;color:#6B4A00}
+.b-ok{background:#D9F0E1;color:#0B5A2B}
+.b-done{background:#DCE9FF;color:#123E8C}
+.b-no{background:#FBD9D9;color:#8A1212}
+</style></head><body>
+<div id="wrap"><div id="stage"><section id="s01_cover" class="dark"><div class="cols" style="align-items:center"><div style="width:760px"><p class="eyebrow">คู่มือการใช้งาน</p><h1>ระบบขอประวัติการรักษา</h1><p class="lead">โรงพยาบาลดอยสะเก็ด</p><p class="small">สำหรับผู้ขอ เจ้าหน้าที่เวชระเบียน และผู้ดูแลระบบ</p></div><div><img class="shot" src="assets/01_form_top.png" alt="หน้าแรกของระบบ แบบฟอร์มยื่นคำขอประวัติการรักษา" width="840" height="525" style="border-color:#6B2A52;width:949px;height:593px;flex:0 0 auto;transform:translate(-58px, 116px);box-sizing:border-box"></div></div></section><section id="s02_overview"><p class="eyebrow">ภาพรวม</p><h2>ระบบนี้ใช้งานโดยใครบ้าง</h2><div class="cards"><div class="card"><p class="eyebrow">ส่วนที่ 1</p><h3>ผู้ขอประวัติการรักษา</h3><p class="d">ผู้ป่วย ผู้รับมอบอำนาจ หรือทายาท</p><p class="d strong">ยื่นคำขอ โอนเงิน และติดตามสถานะ</p></div><div class="card"><p class="eyebrow">ส่วนที่ 2</p><h3>เจ้าหน้าที่เวชระเบียน</h3><p class="d">ผู้ตรวจสอบคำขอ</p><p class="d strong">ตรวจเอกสารและสลิป อนุมัติ และแจ้งเอกสารพร้อมรับ</p></div><div class="card"><p class="eyebrow">ส่วนที่ 3</p><h3>ผู้ดูแลระบบ</h3><p class="d">ผู้ตั้งค่าระบบ</p><p class="d strong">ตั้งช่องทางโอนเงิน การแจ้งเตือน LINE/MOPH และสิทธิ์ Provider ID</p></div></div></section><section id="s04_flow"><p class="eyebrow">ส่วนที่ 1 · ภาพรวม</p><h2>ขั้นตอนทั้งหมด 5 ขั้น</h2><div class="rows"><div class="row"><div class="n">1</div><p class="rt">โอนค่าธรรมเนียม</p><p class="rd">ตามช่องทางที่แสดงในฟอร์ม (โอนเงินเท่านั้น)</p></div><div class="row"><div class="n">2</div><p class="rt">ยื่นคำขอ</p><p class="rd">กรอกแบบฟอร์ม แนบเอกสารและสลิป</p></div><div class="row"><div class="n">3</div><p class="rt">จดเลขที่คำขอ</p><p class="rd">พิมพ์หรือบันทึกใบแสดงการยื่นคำขอ</p></div><div class="row"><div class="n">4</div><p class="rt">ติดตามสถานะ</p><p class="rd">ใช้เลขที่คำขอ และเบอร์โทร 4 ตัวท้าย</p></div><div class="row"><div class="n">5</div><p class="rt">รับเอกสาร</p><p class="rd">เมื่อสถานะเป็น เอกสารพร้อมรับ</p></div></div><p class="note">ใช้เวลาประมาณ 30 วันทำการ (ไม่รวมวันหยุดนักขัตฤกษ์)</p></section><section id="s06_form"><p class="eyebrow">ส่วนที่ 1 · ขั้นตอนที่ 2</p><h2>กรอกแบบฟอร์มยื่นคำขอ</h2><div class="cols"><div class="txt" style="width:600px"><div class="item"><div class="n">1</div><p class="t">เลือก “ตนเอง” หรือ “ผู้อื่น” (เลือกผู้อื่นจะมีช่องกรอกเพิ่ม)</p></div><div class="item"><div class="n">2</div><p class="t">กรอกชื่อผู้ป่วย เบอร์โทร และวัตถุประสงค์ (ช่องที่มี * ต้องกรอก)</p></div><div class="item"><div class="n">3</div><p class="t">เบอร์โทรใช้ยืนยันตัวตนตอนติดตามสถานะ กรอกให้ถูกต้อง</p></div><div class="item"><div class="n">4</div><p class="t">HN และวันที่รักษา OPD/IPD ไม่บังคับ แต่ช่วยให้ค้นเอกสารได้เร็ว</p></div></div><div class="imgs"><img class="shot" src="assets/02a_form_info.png" alt="ส่วนข้อมูลผู้ขอและผู้ป่วยในแบบฟอร์ม" width="960" height="495" style="width:1167px;height:600px;flex:0 0 auto;transform:translate(-68px, 0);box-sizing:border-box"></div></div></section><section id="s07_attach"><p class="eyebrow">ส่วนที่ 1 · ขั้นตอนที่ 2</p><h2>แนบเอกสาร โอนเงิน และส่งคำขอ</h2><div class="cols"><div class="txt" style="width:760px"><div class="item"><div class="n">1</div><p class="t">แนบเอกสารตามที่ต้องใช้ (JPG, PNG, PDF ไม่เกิน 5 MB)</p></div><div class="item"><div class="n">2</div><p class="t">โอนค่าธรรมเนียม (ค่าเริ่มต้น 300 บาท) ตามพร้อมเพย์หรือบัญชีที่แสดง</p></div><div class="item"><div class="n">3</div><p class="t">แนบสลิป ติ๊กยินยอม แล้วกด “ส่งคำขอ”</p></div><p class="note">ส่งคำขอได้ไม่เกิน 6 ครั้งต่อชั่วโมง ต่อ 1 เครือข่าย</p></div><div class="imgs"><img class="shot" src="assets/02b_form_docs.png" alt="ส่วนเอกสารแนบ" width="800" height="298" style="width:800px;height:298px;"><div style="height:24px"></div><img class="shot" src="assets/02c_form_pay.png" alt="ส่วนค่าธรรมเนียมและช่องทางชำระเงิน" width="800" height="343" style="width:800px;height:343px;"></div></div></section><section id="s10_status"><p class="eyebrow">ส่วนที่ 1 · ขั้นตอนที่ 4–5</p><h2>ความหมายของสถานะ</h2><div class="cols"><div class="txt" style="width:640px"><div class="st"><span class="badge b-wait">รอเจ้าหน้าที่ตรวจสอบ</span><p class="d">ได้รับคำขอและสลิปแล้ว</p></div><div class="st"><span class="badge b-ok">อนุมัติแล้ว</span><p class="d">กำลังจัดเตรียมเอกสาร</p></div><div class="st"><span class="badge b-done">เอกสารพร้อมรับ</span><p class="d" style="transform:translate(0, 17px)">มารับที่งานเวชระเบียน</p></div><div class="st"><span class="badge b-no">ไม่อนุมัติ</span><p class="d">ดูเหตุผลจากเจ้าหน้าที่</p></div><p class="note">ระบบไม่ส่งแจ้งเตือนถึงผู้ขอ ต้องเข้ามาตรวจสอบเอง</p></div><div class="imgs"><img class="shot" src="assets/05_status_result.png" alt="ผลการค้นหาสถานะคำขอ แสดงขั้นตอนความคืบหน้า" width="960" height="637" style="width:960px;height:637px;"></div></div></section><section id="s13_list"><p class="eyebrow">ส่วนที่ 2 · จัดการคำขอ</p><h2>หน้า “คำขอทั้งหมด”</h2><div class="cols"><div class="txt" style="width:600px"><div class="item"><div class="n">1</div><p class="t">แถบตัวเลขแสดงจำนวนตามสถานะ&nbsp;<br>กดเพื่อกรอง</p></div><div class="item"><div class="n">2</div><p class="t">ค้นหาด้วยเลขที่ ชื่อ HN หรือเบอร์โทร</p></div><div class="item"><div class="n">3</div><p class="t">คำขอที่รอตรวจสอบจะอยู่บนสุด</p></div><div class="item"><div class="n">4</div><p class="t">กด “เปิด” เพื่อดูรายละเอียด</p></div></div><div class="imgs"><img class="shot" src="assets/07_admin_list.png" alt="หน้ารายการคำขอทั้งหมดของเจ้าหน้าที่" width="1000" height="625" style="width:1000px;height:625px;"></div></div></section><section id="s15_actions"><p class="eyebrow">ส่วนที่ 2 · จัดการคำขอ</p><h2>ปุ่มดำเนินการ</h2><img class="shot" src="assets/09_actions.png" alt="ปุ่มดำเนินการในหน้ารายละเอียดคำขอ" width="1000" height="261" style="width:1000px;height:261px;"><div style="height:28px"></div><table class="sm"><tr><th style="width:420px">ปุ่ม</th><th style="width:720px">ใช้เมื่อ</th><th style="width:524px">ผลลัพธ์</th></tr><tr><td>อนุมัติ</td><td>คำขอรอตรวจสอบ เอกสารและสลิปถูกต้อง</td><td>เป็น “อนุมัติแล้ว”</td></tr><tr><td>เอกสารพร้อมรับ</td><td>อนุมัติแล้ว และจัดทำเอกสารเสร็จ</td><td>เป็น “เอกสารพร้อมรับ”</td></tr><tr><td>ไม่อนุมัติ</td><td>ข้อมูล เอกสาร หรือสลิปไม่ถูกต้อง</td><td>ต้องใส่เหตุผล</td></tr><tr><td>ลบคำขอ</td><td>เฉพาะคำขอที่รอตรวจสอบ</td><td>ลบถาวร กู้คืนไม่ได้</td></tr></table></section><section id="s19_settings"><p class="eyebrow">ส่วนที่ 3 · เมนู ตั้งค่า / LINE</p><h2>ตั้งค่าระบบ</h2><div class="cols"><div class="txt" style="width:600px"><div class="item"><div class="n">1</div><p class="t">ข้อมูลทั่วไป: เบอร์โทรเวชระเบียน และค่าธรรมเนียม</p></div><div class="item"><div class="n">2</div><p class="t">แจ้งเตือนคำขอใหม่ผ่าน LINE, MOPH Alert, MOPH Notify</p></div><div class="item"><div class="n">3</div><p class="t">เข้าสู่ระบบด้วย Provider ID (Health ID OAuth)</p></div><div class="item"><div class="n">4</div><p class="t">ช่องรหัสที่แสดง •••••• เว้นว่าง = ไม่เปลี่ยน</p></div><p class="note">สำรองค่า APP_KEY ไว้เสมอ หากหายต้องกรอกรหัสทั้งหมดใหม่</p></div><div class="imgs"><img class="shot" src="assets/11_settings.png" alt="หน้าตั้งค่าระบบ" width="1000" height="625" style="width:1102px;height:689px;flex:0 0 auto;transform:translate(-29px, -82px);box-sizing:border-box"></div></div></section><section id="s22_faq"><p class="eyebrow">ปัญหาที่พบบ่อย</p><h2>แก้ปัญหาเบื้องต้น</h2><table><tr><th style="width:560px">อาการ</th><th style="width:1104px">วิธีแก้</th></tr><tr><td>อัปโหลดไฟล์ไม่ผ่าน</td><td>ใช้ไฟล์ JPG, PNG หรือ PDF ขนาดไม่เกิน 5 MB</td></tr><tr><td>ค้นหาสถานะไม่พบ</td><td>ตรวจเลขที่คำขอ และเบอร์โทร 4 ตัวท้ายให้ตรงกับที่กรอก</td></tr><tr><td>ถูกพาไปหน้าตั้งค่าตลอด</td><td>ยังไม่ได้เปลี่ยนรหัสผ่านเริ่มต้น</td></tr><tr><td>ไม่เห็นเมนูตั้งค่า</td><td>เข้าด้วย Provider ID ต้องใช้ชื่อผู้ใช้และรหัสผ่าน</td></tr><tr><td>LINE ไม่แจ้งเตือน</td><td>ตรวจว่าเปิดใช้งาน มี token และผู้รับ แล้วกดส่งข้อความทดสอบ</td></tr></table></section><div id="sub" aria-live="off"><span></span></div></div></div>
+<div id="start"><div>สไลด์คู่มือพร้อมเสียงบรรยายภาษาไทย (10 หน้า ประมาณ 2 นาที)</div><button id="go">▶ เริ่มเล่น</button><div style="font-size:16px;opacity:.8">ลูกศรซ้าย/ขวา = เปลี่ยนหน้า · ช่องว่าง = หยุด/เล่น · C = ซับไตเติล</div></div>
+<div id="bar"><button id="prev" aria-label="หน้าก่อนหน้า">◀</button><button id="pp">▶ เล่น</button><button id="next" aria-label="หน้าถัดไป">▶▶</button><span id="pg">1 / 10</span><div id="prog"><i></i></div><label><input type="checkbox" id="cc" checked> ซับไตเติล</label></div>
+<audio id="au" preload="auto"></audio>
+<script>
+const CUES=[[[0.0, 4.72, "สวัสดี วันนี้จะแนะนำระบบขอประวัติการรักษาของโรงพยาบาลดอยสะเก็ด"], [4.78, 7.5, "คู่มือนี้แบ่งเป็นสามส่วน สำหรับผู้ขอ"], [7.55, 9.5, "เจ้าหน้าที่ และผู้ดูแลระบบ"]], [[0.0, 3.39, "ผู้ใช้มีสามกลุ่ม ผู้ขอ ใช้ยื่นคำขอ โอนเงิน"], [3.44, 6.34, "และติดตามสถานะ เจ้าหน้าที่เวชระเบียน"], [6.39, 9.29, "ตรวจเอกสารและอนุมัติ ส่วนผู้ดูแลระบบ"], [9.34, 11.74, "ตั้งค่าระบบและสิทธิ์เข้าใช้งาน"]], [[0.0, 2.95, "ผู้ขอทำห้าขั้นตอน โอนค่าธรรมเนียม"], [3.0, 6.77, "ยื่นคำขอพร้อมแนบเอกสารและสลิป จดเลขที่คำขอ"], [6.82, 10.14, "ติดตามสถานะ แล้วมารับเอกสารเมื่อพร้อม"], [10.19, 12.59, "ใช้เวลาประมาณสามสิบวันทำการ"]], [[0.0, 3.25, "ในแบบฟอร์ม เลือกว่าขอให้ตนเองหรือผู้อื่น"], [3.3, 6.54, "กรอกชื่อผู้ป่วย เบอร์โทร และวัตถุประสงค์"], [6.59, 10.42, "เบอร์โทรสำคัญ เพราะใช้ยืนยันตัวตนตอนติดตามสถานะ"]], [[-0.0, 4.04, "จากนั้นแนบเอกสาร เป็นไฟล์ JPG PNG หรือ PDF"], [4.09, 5.8, "ไม่เกินห้าเมกะไบต์"], [5.85, 9.02, "โอนค่าธรรมเนียมสามร้อยบาท แนบสลิป"], [9.07, 12.53, "แล้วกดส่งคำขอ อย่าลืมจดเลขที่คำขอไว้"]], [[0.0, 4.3, "ผู้ขอติดตามสถานะด้วยเลขที่คำขอและเบอร์โทรสี่ตัวท้าย"], [4.35, 7.29, "สถานะมีสี่แบบ รอตรวจสอบ อนุมัติแล้ว"], [7.34, 9.68, "เอกสารพร้อมรับ และไม่อนุมัติ"], [9.73, 12.41, "ระบบไม่แจ้งเตือน ต้องเข้ามาดูเอง"]], [[0.0, 3.39, "เจ้าหน้าที่เข้าสู่ระบบแล้วเห็นคำขอทั้งหมด"], [3.44, 5.4, "กรองตามสถานะหรือค้นหาได้"], [5.45, 7.5, "คำขอที่รอตรวจสอบอยู่บนสุด"], [7.55, 9.84, "กดเปิดเพื่อตรวจเอกสารและสลิป"]], [[0.0, 2.96, "ถ้าถูกต้อง กดอนุมัติ เมื่อเอกสารเสร็จ"], [3.01, 5.39, "กดเอกสารพร้อมรับ ถ้าไม่ถูกต้อง"], [5.44, 7.34, "กดไม่อนุมัติและใส่เหตุผล"], [7.39, 10.02, "ปุ่มลบใช้ได้เฉพาะคำขอที่รอตรวจสอบ"], [10.07, 11.23, "และกู้คืนไม่ได้"]], [[0.01, 3.87, "ผู้ดูแลระบบตั้งค่าเบอร์โทร ค่าธรรมเนียม"], [3.92, 7.38, "การแจ้งเตือนผ่าน LINE หรือ MOPH และ"], [7.43, 11.39, "Provider ID ต้องสำรองค่า APP KEY ไว้เสมอ"]], [[0.0, 2.55, "หากมีปัญหา ตรวจชนิดและขนาดไฟล์"], [2.6, 4.72, "ตรวจเลขที่คำขอกับเบอร์โทร"], [4.77, 8.1, "และดูวิธีแก้อื่นในสไลด์ ขอบคุณที่รับฟัง"]]];
+const secs=[...document.querySelectorAll('#stage > section')];
+const au=document.getElementById('au'),sub=document.querySelector('#sub span'),stage=document.getElementById('stage');
+let cur=0,playing=false,advTimer=null;
+function fit(){const w=innerWidth,h=innerHeight-64,s=Math.min(w/1920,h/1080);stage.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+function show(i,autoplay){
+  clearTimeout(advTimer);cur=Math.max(0,Math.min(secs.length-1,i));
+  secs.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  document.getElementById('pg').textContent=(cur+1)+' / '+secs.length;
+  au.src='audio/slide_'+String(cur+1).padStart(2,'0')+'.mp3';sub.textContent='';document.querySelector('#prog i').style.width='0';
+  if(autoplay){au.play().catch(()=>setPlaying(false))}
+}
+function setPlaying(p){playing=p;document.getElementById('pp').textContent=p?'⏸ หยุด':'▶ เล่น'}
+au.addEventListener('play',()=>setPlaying(true));au.addEventListener('pause',()=>{if(!au.ended)setPlaying(false)});
+au.addEventListener('timeupdate',()=>{
+  const t=au.currentTime,c=CUES[cur].find(c=>t>=c[0]&&t<=c[1]+0.05);
+  sub.textContent=document.getElementById('cc').checked&&c?c[2]:'';
+  const total=CUES.reduce((a,x)=>a,0);document.querySelector('#prog i').style.width=((cur+(au.duration?t/au.duration:0))/secs.length*100)+'%';
+});
+au.addEventListener('ended',()=>{sub.textContent='';if(cur<secs.length-1){advTimer=setTimeout(()=>show(cur+1,true),500)}else setPlaying(false)});
+function toggle(){if(au.paused){au.play()}else{au.pause()}}
+document.getElementById('go').onclick=()=>{document.getElementById('start').remove();show(0,true)};
+document.getElementById('pp').onclick=toggle;
+document.getElementById('prev').onclick=()=>show(cur-1,playing);
+document.getElementById('next').onclick=()=>show(cur+1,playing);
+addEventListener('keydown',e=>{
+  if(!document.getElementById('start')) {
+    if(e.key==='ArrowRight')show(cur+1,playing); else if(e.key==='ArrowLeft')show(cur-1,playing);
+    else if(e.key===' '){e.preventDefault();toggle()} else if(e.key.toLowerCase()==='c'){const c=document.getElementById('cc');c.checked=!c.checked}
+  }
+});
+secs[0].classList.add('on');au.src='audio/slide_01.mp3';
+</script></body></html>
